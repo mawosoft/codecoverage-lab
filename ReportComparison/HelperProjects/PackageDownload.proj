@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Project template for package downloads.
+    'dotnet package download' does not download in parallel. If the are only a couple of packages
+    that's fine. Otherwise use this template to generate a download project.
+  -->
+
+  <!-- This is a restore-only project. -->
+  <PropertyGroup>
+    <NoBuild>true</NoBuild>
+    <NuGetAudit>false</NuGetAudit>
+    <RestoreEnablePackagePruning>false</RestoreEnablePackagePruning>
+  </PropertyGroup>
+
+  <!-- Add an ItemGroup with PackageDownload items here. -->
+
+</Project>

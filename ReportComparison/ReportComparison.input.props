@@ -1,0 +1,20 @@
+<Project>
+
+  <ItemGroup>
+    <RestoreInput Include="C:\Users\mw\Projects\Learning\codecoverage-lab\ReportComparison\CoverageDemo/CoverageDemo.csproj" />
+    <RestoreInput Include="C:\Users\mw\Projects\Learning\codecoverage-lab\ReportComparison\CoverageDemo.Tests/CoverageDemo.Tests.csproj" />
+    <RestoreInput Include="C:\Users\mw\Projects\Learning\codecoverage-lab\ReportComparison\CoverageDemo.Tests.MTP/CoverageDemo.Tests.MTP.csproj" AdditionalProperties="CoverageFamily=coverlet;CoverageVersion=10.0.0" />
+    <RestoreInput Include="C:\Users\mw\Projects\Learning\codecoverage-lab\ReportComparison\CoverageDemo.Tests.MTP/CoverageDemo.Tests.MTP.csproj" AdditionalProperties="CoverageFamily=coverlet;CoverageVersion=10.0.1" />
+    <RestoreInput Include="C:\Users\mw\Projects\Learning\codecoverage-lab\ReportComparison\CoverageDemo.Tests.MTP/CoverageDemo.Tests.MTP.csproj" AdditionalProperties="CoverageFamily=mscc;CoverageVersion=18.10.0" />
+    <RestoreInput Include="C:\Users\mw\Projects\Learning\codecoverage-lab\ReportComparison\CoverageDemo.Tests.MTP/CoverageDemo.Tests.MTP.csproj" AdditionalProperties="CoverageFamily=mscc;CoverageVersion=18.11.2" />
+    <BuildFirstInput Include="C:\Users\mw\Projects\Learning\codecoverage-lab\ReportComparison\CoverageDemo/CoverageDemo.csproj" AdditionalProperties="Configuration=Debug" />
+    <BuildFirstInput Include="C:\Users\mw\Projects\Learning\codecoverage-lab\ReportComparison\CoverageDemo/CoverageDemo.csproj" AdditionalProperties="Configuration=Release" />
+    <BuildInput Include="@(RestoreInput)" Exclude="C:\Users\mw\Projects\Learning\codecoverage-lab\ReportComparison\CoverageDemo/CoverageDemo.csproj">
+      <AdditionalProperties>%(AdditionalProperties);Configuration=Debug</AdditionalProperties>
+    </BuildInput>
+    <BuildInput Include="@(RestoreInput)" Exclude="C:\Users\mw\Projects\Learning\codecoverage-lab\ReportComparison\CoverageDemo/CoverageDemo.csproj">
+      <AdditionalProperties>%(AdditionalProperties);Configuration=Release</AdditionalProperties>
+    </BuildInput>
+  </ItemGroup>
+
+</Project>

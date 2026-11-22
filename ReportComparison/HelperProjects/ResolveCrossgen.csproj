@@ -4,9 +4,11 @@
 -->
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- This is a restore-only project -->
+  <!-- This is a restore-only project. -->
   <PropertyGroup>
     <NoBuild>true</NoBuild>
+    <NuGetAudit>false</NuGetAudit>
+    <RestoreEnablePackagePruning>false</RestoreEnablePackagePruning>
   </PropertyGroup>
 
   <!-- We don't actually publish R2R or build for a specific RID, but we need the crossgen2 tool. -->
@@ -14,33 +16,6 @@
     <PublishReadyToRun>true</PublishReadyToRun>
     <RuntimeIdentifier>$(NETCoreSdkPortableRuntimeIdentifier)</RuntimeIdentifier>
   </PropertyGroup>
-
-  <!-- We reference all collector packages here and inject them in the actual test project as needed.
-       This is possible because these packages don't affect the build process itself (except for
-       source root mapping, but we don't really need that or can replicate it). -->
-  <ItemGroup>
-    <PackageReference Include="coverlet.collector" GeneratePathProperty="true">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
-    </PackageReference>
-    <PackageReference Include="coverlet.msbuild" GeneratePathProperty="true">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
-    </PackageReference>
-    <PackageReference Include="Microsoft.CodeCoverage" GeneratePathProperty="true" />
-  </ItemGroup>
-
-  <!-- Include additional package versions and dotnet tools. -->
-  <ItemGroup>
-    <PackageDownload Include="coverlet.collector" />
-    <PackageDownload Include="coverlet.msbuild" />
-    <PackageDownload Include="coverlet.console" />
-    <PackageDownload Include="Microsoft.CodeCoverage" />
-    <PackageDownload Include="dotnet-coverage" />
-    <PackageDownload Include="dotnet-reportgenerator-globaltool" />
-    <PackageDownload Include="ilspycmd" />
-    <PackageDownload Update="@(PackageDownloadVersion)" Version="%(PackageDownloadVersion.Version)" />
-  </ItemGroup>
 
   <!--
     Call this target via MSBuild to resolve the crossgen2 tool without publishing.
@@ -52,7 +27,7 @@
 
     PowerShell scenario:
       dotnet restore
-      $result = dotnet msbuild -getTargetResult:ResolveCrossgen2Tool | ConvertFrom-Json
+      $result = dotnet msbuild -getTargetResult:ResolveCrossgen2Tool ResolveCrossgen.csproj | ConvertFrom-Json
       $toolItem = $result.TargetResults.ResolveCrossgen2Tool.Items[0]
       $toolItem.RuntimeRefArgsResponse | Set-Content -Path 'tool.rsp'
       $params = @(

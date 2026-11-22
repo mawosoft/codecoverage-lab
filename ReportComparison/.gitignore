@@ -1,0 +1,3 @@
+CoverageDemo.Tests.MTP/CoverageDemo.Tests.MTP_*.csproj
+HelperProjects/*_temp.proj
+HelperProjects/restore.slnx

@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (c) Matthias Wolf, Mawosoft.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    This template project does not actually reference any coverage package.
+    Copy this project and add a PackageReference with VersionOverride for each package version.
+
+    Coverage Package                              ProjectName
+    coverlet.MTP                                  CoverageDemo.Tests.MTP_coverlet_9.9.9.csproj
+    Microsoft.Testing.Extensions.CodeCoverage     CoverageDemo.Tests.MTP_mscc_9.9.9.csproj
+  -->
+  <PropertyGroup>
+    <OutputType>exe</OutputType>
+    <AssemblyName>CoverageDemo.Tests</AssemblyName>
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+    <TestingPlatformCaptureOutput>false</TestingPlatformCaptureOutput>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../CoverageDemo.Tests/*.cs" />
+    <ProjectReference Include="../CoverageDemo/CoverageDemo.csproj" />
+    <PackageReference Include="xunit.v3.mtp-v2" />
+  </ItemGroup>
+
+</Project>

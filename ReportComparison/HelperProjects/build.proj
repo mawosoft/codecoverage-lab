@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (c) Matthias Wolf, Mawosoft.
+-->
+<Project>
+
+  <!-- Project template for build orchestration. -->
+
+  <Target Name="Build" Returns="@(BuildOutput)">
+    <MSBuild Projects="@(RestoreInput)" Targets="Restore" BuildInParallel="true" />
+    <MSBuild Projects="@(BuildFirstInput)" Properties="BuildProjectReferences=false" Targets="Build" BuildInParallel="true">
+      <Output TaskParameter="TargetOutputs" ItemName="BuildOutput" />
+    </MSBuild>
+    <MSBuild Projects="@(BuildInput)" Properties="BuildProjectReferences=false" Targets="Build" BuildInParallel="true">
+      <Output TaskParameter="TargetOutputs" ItemName="BuildOutput" />
+    </MSBuild>
+  </Target>
+
+  <!--
+    Add an ItemGroup with RestoreInput, BuildFirstInput, and BuildInput items here.
+    Use attribute 'AdditionalProperties' to specify 'Configuration=Debug', etc.
+  -->
+
+</Project>

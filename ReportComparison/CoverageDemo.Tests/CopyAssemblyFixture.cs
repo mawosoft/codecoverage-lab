@@ -15,30 +15,25 @@ namespace CoverageDemo;
 /// </summary>
 public sealed class CopyAssemblyFixture : IDisposable
 {
-    private const string EnvTargetDir = "CoverageDemo_CopyAssemblies_TargetDir";
-    private const string EnvAssemblyFilter = "CoverageDemo_CopyAssemblies_AssemblyFilter";
-
+    private const string BackupExtension = ".livebackup";
     public CopyAssemblyFixture()
     {
-        CopyAssemblies();
+        CopyAssembly(typeof(MyBool).Assembly.Location);
+        CopyAssembly(typeof(CopyAssemblyFixture).Assembly.Location);
     }
 
     public void Dispose()
     {
     }
 
-    private void CopyAssemblies()
+    private void CopyAssembly(string assemblyPath)
     {
-        var targetDir = Environment.GetEnvironmentVariable(EnvTargetDir);
-        if (string.IsNullOrEmpty(targetDir)) return;
-        var filter = Environment.GetEnvironmentVariable(EnvAssemblyFilter);
-        if (string.IsNullOrEmpty(filter)) return;
-        Directory.CreateDirectory(targetDir);
-        var sourceDir = Path.GetDirectoryName(typeof(CopyAssemblyFixture).Assembly.Location);
-        foreach (var filePath in Directory.EnumerateFiles(sourceDir!, filter))
+        if (!File.Exists(assemblyPath)) return;
+        File.Copy(assemblyPath, assemblyPath + BackupExtension, overwrite: true);
+        string pdbPath = Path.ChangeExtension(assemblyPath, ".pdb");
+        if (File.Exists(pdbPath))
         {
-            var fileName = Path.GetFileName(filePath);
-            File.Copy(filePath, Path.Combine(targetDir, fileName), overwrite: true);
+            File.Copy(pdbPath, pdbPath + BackupExtension, overwrite: true);
         }
     }
 }

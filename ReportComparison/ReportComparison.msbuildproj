@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (c) Matthias Wolf, Mawosoft.
+-->
+<Project>
+
+  <!--
+    Set the InputProps property to the full path of an MSBuild project file defining the input projects
+    for Restore, first build, and subsequent builds.
+
+    Input projects should be included by full path and define an AdditionalProperties attribute as
+    necessary. Using full paths ensures that the *.input.props can be placed anywhere.
+    Use the following item names to define inputs.
+
+    RestoreInput      - All projects to restore.
+    BuildFirstInput   - Primary projects to build.
+    BuildInput        - Dependent projects to build.
+
+    Example:
+      <Project>
+        <ItemGroup>
+          <RestoreInput Include="p1.csproj" />
+          <RestoreInput Include="p2.csproj" AdditionalProperties="Foo=Bar" />
+          <RestoreInput Include="p2.csproj" AdditionalProperties="Foo=Buzz" />
+          <BuildFirstInput Include="p1.csproj" AdditionalProperties="Configuration=Debug" />
+          <BuildFirstInput Include="p1.csproj" AdditionalProperties="Configuration=Release" />
+          <BuildInput Include="p2.csproj" AdditionalProperties="Configuration=Debug;Foo=Bar" />
+          <BuildInput Include="p2.csproj" AdditionalProperties="Configuration=Debug;Foo=Buzz" />
+          <BuildInput Include="p2.csproj" AdditionalProperties="Configuration=Release;Foo=Bar" />
+          <BuildInput Include="p2.csproj" AdditionalProperties="Configuration=Release;Foo=Buzz" />
+        </ItemGroup>
+      </Project>
+  -->
+
+  <PropertyGroup>
+    <InputProps Condition="'$(InputProps)' == ''">$(MSBuildProjectName).input.props</InputProps>
+  </PropertyGroup>
+
+  <Import Project="$(InputProps)" />
+
+  <Target Name="Build" Returns="@(BuildOutput)">
+    <MSBuild Projects="@(RestoreInput)" Properties="RestoreRecursive=false" Targets="Restore" BuildInParallel="true" />
+    <MSBuild Projects="@(BuildFirstInput)" Properties="BuildProjectReferences=false" Targets="Build" BuildInParallel="true">
+      <Output TaskParameter="TargetOutputs" ItemName="BuildOutput" />
+    </MSBuild>
+    <MSBuild Projects="@(BuildInput)" Properties="BuildProjectReferences=false" Targets="Build" BuildInParallel="true">
+      <Output TaskParameter="TargetOutputs" ItemName="BuildOutput" />
+    </MSBuild>
+  </Target>
+
+</Project>
